@@ -1,23 +1,74 @@
-import { m, useScroll, useTransform } from 'motion/react';
-import { useRef } from 'react';
-import { Link } from 'react-router-dom';
-import studioFuzzyImage from '../assets/images/web/studio-fuzzy.webp';
+import { m, useMotionValue, useMotionValueEvent, useScroll } from 'motion/react';
+import { useCallback, useEffect, useRef } from 'react';
+import heroFuzzyImage from '../assets/images/web/about-hero-fuzzy.webp';
 import { T, useImg } from '../content';
 
+// The hero picture (Ricky, 2026-12-09): while the strip is skinny it is zoomed in on
+// the fuzzy, crown down to his folded arms; as the strip grows to the full screen
+// the picture zooms out until it fills the whole screen, edge to edge.
+// Everything is worked out in pixels from the scroll and the screen size.
+
+/** The part of the picture the skinny strip shows, as fractions of the picture: centred on the fuzzy, crown to midsection. */
+const FOCUS = { cx: 0.5, top: 0.07, bottom: 0.64 };
+/** Scroll (0–1 through the hero) at which the strip has reached the full screen. */
+const GROWN = 0.8;
+
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const ease = (t: number) => t * t * (3 - 2 * t);
+
+/** Where the picture sits inside the strip: its drawn size and offset, and the strip's own size. */
+function layout(p: number, vw: number, vh: number, nw: number, nh: number) {
+  const t = Math.min(1, Math.max(0, p / GROWN));
+  const w = lerp(0.2, 1, t) * vw;
+  const h = lerp(0.6, 1, t) * vh;
+  // Start: the focus fills the strip's height (and at least covers its width).
+  const w0 = 0.2 * vw, h0 = 0.6 * vh;
+  const z0 = Math.max(h0 / ((FOCUS.bottom - FOCUS.top) * nh), w0 / nw);
+  // End: the picture fills the whole screen, edge to edge (cover).
+  const z1 = Math.max(vw / nw, vh / nh);
+  // Never smaller than the strip: the picture always fills it, with no black edges.
+  const z = Math.max(lerp(z0, z1, ease(t)), w / nw, h / nh);
+  const iw = nw * z, ih = nh * z;
+  // The point of the picture at the strip's centre: the focus, easing to the picture's centre.
+  const cx = lerp(FOCUS.cx, 0.5, ease(t)) * iw;
+  const cy = lerp((FOCUS.top + FOCUS.bottom) / 2, 0.5, ease(t)) * ih;
+  const place = (size: number, box: number, centre: number) =>
+    size >= box ? Math.min(0, Math.max(box - size, box / 2 - centre)) : (box - size) / 2;
+  return { w, h, iw, ih, x: place(iw, w, cx), y: place(ih, h, cy) };
+}
+
 export default function AboutHero() {
-  const heroImage = useImg('about.hero.image', studioFuzzyImage, 'Studio Fuzzy Workspace', 'Hero picture');
+  const heroImage = useImg('about.hero.image', heroFuzzyImage, 'Fuzzy, the Iconik mascot, arms folded with a crown and a gold watch', 'Hero picture');
   const heroRef = useRef<HTMLElement>(null);
-  
+  const natural = useRef({ w: 1344, h: 756 });
+
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end end"]
   });
 
-  // Image expansion transforms
-  const stripWidth = useTransform(scrollYProgress, [0, 0.8], ["20vw", "100vw"]);
-  const stripHeight = useTransform(scrollYProgress, [0, 0.8], ["60vh", "100vh"]);
-  const imageScale = useTransform(scrollYProgress, [0, 1], [1.2, 1]);
-  const textScale = useTransform(scrollYProgress, [0, 0.8], [1, 1.1]);
+  const stripWidth = useMotionValue(0);
+  const stripHeight = useMotionValue(0);
+  const imgWidth = useMotionValue(0);
+  const imgHeight = useMotionValue(0);
+  const imgX = useMotionValue(0);
+  const imgY = useMotionValue(0);
+  const textScale = useMotionValue(1);
+
+  const update = useCallback(() => {
+    const p = scrollYProgress.get();
+    const l = layout(p, document.documentElement.clientWidth, window.innerHeight, natural.current.w, natural.current.h);
+    stripWidth.set(l.w); stripHeight.set(l.h);
+    imgWidth.set(l.iw); imgHeight.set(l.ih); imgX.set(l.x); imgY.set(l.y);
+    textScale.set(lerp(1, 1.1, Math.min(1, p / GROWN)));
+  }, [scrollYProgress, stripWidth, stripHeight, imgWidth, imgHeight, imgX, imgY, textScale]);
+
+  useMotionValueEvent(scrollYProgress, 'change', update);
+  useEffect(() => {
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, [update]);
 
   return (
     <section 
@@ -44,34 +95,21 @@ export default function AboutHero() {
             width: stripWidth,
             height: stripHeight,
           }}
-          className="relative z-20 overflow-hidden shadow-2xl"
+          className="relative z-20 overflow-hidden shadow-2xl bg-black"
         >
           <m.img 
-            style={{ scale: imageScale }}
+            style={{ width: imgWidth, height: imgHeight, x: imgX, y: imgY }}
             {...heroImage}
-            className="w-full h-full object-cover brightness-75 contrast-125"
+            onLoad={(e) => {
+              const img = e.currentTarget;
+              if (img.naturalWidth && img.naturalHeight) { natural.current = { w: img.naturalWidth, h: img.naturalHeight }; update(); }
+            }}
+            className="absolute left-0 top-0 max-w-none brightness-90 contrast-110"
             referrerPolicy="no-referrer"
           />
           {/* Overlay to keep it moody */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
         </m.div>
-
-        {/* Corners Content - Bottom Left */}
-        <div className="absolute bottom-10 left-10 z-30 max-w-[280px]">
-          <p className="font-mono text-[10px] uppercase tracking-widest leading-relaxed text-white"><T k="about.hero.a-boutique-creative-studio">{"A small design studio building websites and automations for local businesses."}</T></p>
-        </div>
-
-        {/* Corners Content - Bottom Right (wide screens: on a phone it covered the intro) */}
-        <div className="absolute bottom-10 right-10 z-30 hidden md:block">
-          <m.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <Link
-              to="/contact"
-              className="w-32 h-32 bg-burnt-orange flex flex-col items-center justify-center text-center p-4 rounded-sm"
-            >
-              <span className="font-mono text-[10px] font-bold text-black uppercase leading-tight"><T k="about.hero.colab-with-us">{"Collab\nWith Us"}</T></span>
-            </Link>
-          </m.div>
-        </div>
 
         {/* Subtle Vignette */}
         <div className="absolute inset-0 bg-radial-gradient-vignette pointer-events-none z-10" />
