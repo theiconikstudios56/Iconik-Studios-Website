@@ -27,7 +27,7 @@ export default function TemplateShowcase() {
   const rowB = [...templates.slice(half), ...templates.slice(0, half), ...templates.slice(half), ...templates.slice(0, half)];
 
   return (
-    <section ref={sectionRef} aria-labelledby="home-templates-title" className="relative overflow-hidden bg-ink py-20 text-paper md:py-32">
+    <section ref={sectionRef} aria-labelledby="home-templates-title" className="relative overflow-hidden bg-ink pt-20 text-paper md:pt-32">
       {/* A low bronze glow behind the rows, so the screenshots sit in light rather than on flat black. */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2 h-[60%] -translate-y-1/3 bg-[radial-gradient(ellipse_at_center,rgba(205,127,50,0.16),transparent_65%)]" />
 
@@ -71,31 +71,70 @@ export default function TemplateShowcase() {
         <ShowcaseRow templates={rowB} x={back} className="mt-5 md:mt-8" />
       </div>
 
-      <div className="relative mt-16 px-6 md:mt-24 lg:px-12">
-        <div className="mx-auto flex max-w-7xl flex-col gap-10 border-t border-white/10 pt-10 lg:flex-row lg:items-center lg:justify-between">
-          <ul aria-label="Templates by industry" className="-mx-6 flex gap-2.5 overflow-x-auto px-6 pb-1 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:px-0 [&::-webkit-scrollbar]:hidden">
-            {industries.map((i) => (
-              <li key={i.slug} className="shrink-0">
-                <Link
-                  to={`/templates?industry=${i.slug}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/70 transition-colors hover:border-accent hover:text-paper"
-                >
-                  {i.label} <span className="text-accent">{i.count}</span>
-                </Link>
-              </li>
+      <div className="relative mt-16 px-6 md:mt-32 lg:px-12">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 border-y border-white/10 py-14 lg:grid-cols-12 lg:gap-16 lg:py-24">
+          <div className="flex flex-col items-start justify-center gap-6 lg:col-span-4">
+            <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-accent">Find your industry</span>
+            <div className="font-display text-[2.75rem] uppercase leading-[1.05] tracking-tight text-tan md:text-[4rem]">
+              {templates.length} templates.
+              <br />
+              <span className="italic text-accent">{industries.length} industries.</span>
+            </div>
+            <Link
+              to="/templates"
+              className="group mt-2 inline-flex shrink-0 items-center justify-center gap-4 rounded-full bg-paper px-10 py-5 font-display text-lg uppercase tracking-wide text-ink transition-all hover:bg-accent hover:text-white"
+            >
+              Browse all {templates.length} templates
+              <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+          <nav aria-label="Templates by industry" className="grid grid-cols-1 gap-x-12 gap-y-10 sm:grid-cols-2 lg:col-span-8">
+            {industryColumns().map((column, c) => (
+              <div key={c} className="flex flex-col gap-10">
+                {column.map((group) => (
+                  <div key={group.title}>
+                    <div className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-accent">{group.title}</div>
+                    <ul className="grid grid-cols-2 gap-x-6 border-t border-white/10 sm:grid-cols-1 sm:gap-x-0">
+                      {group.items.map((i) => (
+                        <li key={i.slug}>
+                          <Link
+                            to={`/templates?industry=${i.slug}`}
+                            className="group flex items-center justify-between gap-2 border-b border-white/10 py-3 sm:gap-4 sm:py-3.5 transition-colors hover:border-accent/60"
+                          >
+                            <span className="text-[11px] font-bold uppercase leading-snug tracking-[0.2em] text-paper transition-all duration-300 group-hover:translate-x-1 group-hover:text-accent md:text-xs md:tracking-[0.25em]">{i.label}</span>
+                            <span className="flex items-center gap-3">
+                              <span className="text-[11px] font-bold tracking-[0.2em] text-accent">{String(i.count).padStart(2, '0')}</span>
+                              <ArrowUpRight size={16} className="-translate-x-1 text-accent opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
             ))}
-          </ul>
-          <Link
-            to="/templates"
-            className="group inline-flex shrink-0 items-center justify-center gap-4 rounded-full bg-paper px-10 py-5 font-display text-lg uppercase tracking-wide text-ink transition-all hover:bg-accent hover:text-white lg:self-auto"
-          >
-            Browse all {templates.length} templates
-            <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-          </Link>
+          </nav>
         </div>
       </div>
     </section>
   );
+}
+
+/** The industries sorted into groups: home services fill the first column, the rest stack in the second. Anything new lands in "More". */
+const GROUPS: { title: string; slugs: string[] }[] = [
+  { title: 'Home Services', slugs: ['hvac-plumbing', 'roofing', 'electrician', 'landscaping', 'remodeling', 'pool-service', 'pest-control'] },
+  { title: 'Health & Beauty', slugs: ['med-spa', 'dental'] },
+  { title: 'Professional Services', slugs: ['real-estate', 'agency', 'accounting-tax'] },
+  { title: 'Food & Auto', slugs: ['bakery', 'auto-detailing'] },
+];
+function industryColumns() {
+  const groups = GROUPS.map((g) => ({ title: g.title, items: g.slugs.map((s) => industries.find((i) => i.slug === s)).filter((i): i is (typeof industries)[number] => !!i) }));
+  const known = new Set(GROUPS.flatMap((g) => g.slugs));
+  const more = industries.filter((i) => !known.has(i.slug));
+  if (more.length) groups.push({ title: 'More', items: more });
+  const filled = groups.filter((g) => g.items.length);
+  return [filled.slice(0, 1), filled.slice(1)];
 }
 
 function ShowcaseRow({ templates, x, className = '' }: { templates: ShopTemplate[]; x: MotionValue<string>; className?: string }) {
