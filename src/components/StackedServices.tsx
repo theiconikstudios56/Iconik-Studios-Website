@@ -50,7 +50,6 @@ const Card: React.FC<CardProps> = ({ i, title: startTitle, description: startDes
   const container = useRef(null);
   const key = `home.stack.${i + 1}`;
   const title = useText(`${key}.title`, startTitle, { label: `Service ${i + 1}: name` });
-  const categories = useText(`${key}.tags`, startCategories.join(', '), { label: `Service ${i + 1}: categories (comma separated)` }).split(',').map((c) => c.trim()).filter(Boolean);
   const image = useImage(`${key}.image`, startImage, { label: `Service ${i + 1}: picture` });
   const editing = useEditor().on;
   const scale = useTransform(progress, range, [1, targetScale]);
@@ -74,18 +73,6 @@ const Card: React.FC<CardProps> = ({ i, title: startTitle, description: startDes
             </div>
         </div>
 
-        {/* Categories Section (Small Tablets on right in video) */}
-        <div className="hidden lg:block absolute top-10 right-10 z-20 text-right">
-            <span className="font-mono text-[8px] uppercase tracking-[0.5em] text-white opacity-100 block mb-4"><T k="home.stack.categories-label">Categories</T></span>
-            <div className="flex flex-wrap gap-2 justify-end max-w-[240px]">
-                {categories.map((cat, idx) => (
-                    <span key={idx} className="text-[10px] uppercase font-bold px-3 py-1.5 bg-white/5 border border-white/10 rounded-sm text-white">
-                      {cat}
-                    </span>
-                ))}
-            </div>
-        </div>
-
         {/* Content Area */}
         <div className="w-full md:w-3/5 flex flex-col gap-8 md:gap-14 order-2 md:order-1">
             <div className="space-y-6">
@@ -95,18 +82,6 @@ const Card: React.FC<CardProps> = ({ i, title: startTitle, description: startDes
               <p className="text-lg md:text-2xl text-white opacity-100 max-w-lg font-light leading-relaxed">
                 <T k={`${key}.text`} label={`Service ${i + 1}: text`}>{startDescription}</T>
               </p>
-            </div>
-            
-            {/* Mobile Categories */}
-            <div className="flex flex-col gap-4 lg:hidden">
-                <span className="font-mono text-[8px] uppercase tracking-[0.4em] text-white opacity-100"><T k="home.stack.categories-label">Categories</T></span>
-                <div className="flex flex-wrap gap-2">
-                    {categories.map((cat, idx) => (
-                        <span key={idx} className="text-[10px] uppercase tracking-widest font-bold px-4 py-2 bg-white/5 border border-white/10 rounded-sm text-white">
-                          {cat}
-                        </span>
-                    ))}
-                </div>
             </div>
             
             <div className="hidden md:block">

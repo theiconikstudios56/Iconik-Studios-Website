@@ -27,7 +27,7 @@ export default function TemplateShowcase() {
   const rowB = [...templates.slice(half), ...templates.slice(0, half), ...templates.slice(half), ...templates.slice(0, half)];
 
   return (
-    <section ref={sectionRef} aria-labelledby="home-templates-title" className="relative overflow-hidden bg-ink pt-20 text-paper md:pt-32">
+    <section ref={sectionRef} aria-labelledby="home-templates-title" className="relative overflow-hidden bg-ink pt-12 text-paper md:pt-16">
       {/* A low bronze glow behind the rows, so the screenshots sit in light rather than on flat black. */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2 h-[60%] -translate-y-1/3 bg-[radial-gradient(ellipse_at_center,rgba(205,127,50,0.16),transparent_65%)]" />
 
