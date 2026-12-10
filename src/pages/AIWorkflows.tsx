@@ -10,188 +10,9 @@ import FinalCTA from '../components/FinalCTA';
 import aiAutomationsImage from '../assets/images/web/fuzzy-automation.webp';
 import fuzzyWorkImage from '../assets/images/web/fuzzy-work.webp';
 import poolFuzzyImage from '../assets/images/web/pool-fuzzy.webp';
+import fuzzyDeskImage from '../assets/images/web/fuzzy-desk-automations.webp';
 import { Img, T } from '../content';
 import { PAGE_SEO } from '../seo';
-
-const AnimatedWorkflowDiagram = () => {
-  const [activeStep, setActiveStep] = useState(0);
-  const [logs, setLogs] = useState<string[]>([
-    "» System standby. Ready for intake..."
-  ]);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveStep((prev) => {
-        const next = (prev + 1) % 4;
-        
-        // Update logs based on step
-        if (next === 0) {
-          setLogs([
-            "» Web Intake: Contact Form submission captured",
-            "» Payload verified: mapping form fields..."
-          ]);
-        } else if (next === 1) {
-          setLogs((prevLogs) => [
-            ...prevLogs,
-            "» Remedy CRM: Creating the patient lead...",
-            "» Remedy contact saved and tagged"
-          ]);
-        } else if (next === 2) {
-          setLogs((prevLogs) => [
-            ...prevLogs,
-            "» Email Dispatch: Sending instant auto-reply response...",
-            "» Pipeline: New consult deal opened in Remedy"
-          ]);
-        } else if (next === 3) {
-          setLogs((prevLogs) => [
-            ...prevLogs,
-            "» Team alert: Notifying your front desk...",
-            "» Sequence start: Launching automated lead follow-up emails"
-          ]);
-        }
-        return next;
-      });
-    }, 4500);
-
-    return () => clearInterval(timer);
-  }, []);
-
-  return (
-    <div className="w-full h-full aspect-square bg-[#0D0D0D] border border-white/10 rounded-3xl p-6 md:p-8 flex flex-col justify-between overflow-hidden relative select-none font-mono">
-      {/* Subtle decorative background gradient grid lines */}
-      <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#cd7f32_1px,transparent_1px)] [background-size:24px_24px]" />
-      
-      {/* Header */}
-      <div className="flex justify-between items-center pb-4 border-b border-white/10 relative z-10">
-        <div className="text-[10px] tracking-widest text-white/50 uppercase"><T k="ai.automation-1-lead-capture">{"[Automation 1: Lead Capture System]"}</T></div>
-        <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-ping" />
-          <span className="text-[9px] uppercase tracking-wider text-green-500"><T k="ai.live">{"Live"}</T></span>
-        </div>
-      </div>
-
-      {/* SVG Canvas Area */}
-      <div className="relative flex-1 my-6 flex items-center justify-center">
-        {/* SVG Connections */}
-        <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100">
-          {/* Static Background Paths */}
-          <line x1="50" y1="20" x2="50" y2="50" stroke="rgba(255,255,255,0.05)" strokeWidth="1.5" />
-          <path d="M 50 50 Q 35 66 20 80" stroke="rgba(255,255,255,0.05)" strokeWidth="1.5" fill="none" />
-          <path d="M 50 50 Q 65 66 80 80" stroke="rgba(255,255,255,0.05)" strokeWidth="1.5" fill="none" />
-
-          {/* Active Animated Paths */}
-          {activeStep >= 1 && (
-            <m.line
-              x1="50"
-              y1="20"
-              x2="50"
-              y2="50"
-              stroke="#cd7f32"
-              strokeWidth="2.5"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 1, ease: "easeOut" }}
-            />
-          )}
-          {activeStep >= 2 && (
-            <m.path
-              d="M 50 50 Q 35 66 20 80"
-              stroke="#cd7f32"
-              strokeWidth="2.5"
-              fill="none"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 1, ease: "easeOut" }}
-            />
-          )}
-          {activeStep >= 3 && (
-            <m.path
-              d="M 50 50 Q 65 66 80 80"
-              stroke="#cd7f32"
-              strokeWidth="2.5"
-              fill="none"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 1, ease: "easeOut" }}
-            />
-          )}
-        </svg>
-
-        {/* Nodes */}
-        {/* Node 1: Ingest */}
-        <div 
-          className="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5" 
-          style={{ top: '20%', left: '50%' }}
-        >
-          <div className={`w-12 h-12 rounded-xl flex items-center justify-center border transition-all duration-500 ${
-            activeStep === 0 
-              ? 'bg-[#cd7f32] border-[#cd7f32] text-white shadow-[0_0_15px_rgba(205,127,50,0.5)] scale-110' 
-              : 'bg-white/[0.02] border-white/10 text-white/50'
-          }`}>
-            <User size={18} />
-          </div>
-          <span className="text-[8px] uppercase tracking-wider text-white/60"><T k="ai.1-contact-form">{"1. Contact Form"}</T></span>
-        </div>
-
-        {/* Node 2: Remedy Contact */}
-        <div 
-          className="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5" 
-          style={{ top: '50%', left: '50%' }}
-        >
-          <div className={`w-12 h-12 rounded-xl flex items-center justify-center border transition-all duration-500 ${
-            activeStep === 1 
-              ? 'bg-[#cd7f32] border-[#cd7f32] text-white shadow-[0_0_15px_rgba(205,127,50,0.5)] scale-110' 
-              : 'bg-white/[0.02] border-white/10 text-white/50'
-          }`}>
-            <Cpu size={18} />
-          </div>
-          <span className="text-[8px] uppercase tracking-wider text-white/60"><T k="ai.2-ghl-contact">{"2. Remedy Contact"}</T></span>
-        </div>
-
-        {/* Node 3a: Email & Pipeline */}
-        <div 
-          className="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5" 
-          style={{ top: '80%', left: '20%' }}
-        >
-          <div className={`w-12 h-12 rounded-xl flex items-center justify-center border transition-all duration-500 ${
-            activeStep === 2 
-              ? 'bg-[#cd7f32] border-[#cd7f32] text-white shadow-[0_0_15px_rgba(205,127,50,0.5)] scale-110' 
-              : 'bg-white/[0.02] border-white/10 text-white/50'
-          }`}>
-            <MessageSquare size={18} />
-          </div>
-          <span className="text-[8px] uppercase tracking-wider text-white/60"><T k="ai.3a-email-pipeline">{"3a. Email & Pipeline"}</T></span>
-        </div>
-
-        {/* Node 3b: SMS & Sequence */}
-        <div 
-          className="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5" 
-          style={{ top: '80%', left: '80%' }}
-        >
-          <div className={`w-12 h-12 rounded-xl flex items-center justify-center border transition-all duration-500 ${
-            activeStep === 3 
-              ? 'bg-[#cd7f32] border-[#cd7f32] text-white shadow-[0_0_15px_rgba(205,127,50,0.5)] scale-110' 
-              : 'bg-white/[0.02] border-white/10 text-white/50'
-          }`}>
-            <Database size={18} />
-          </div>
-          <span className="text-[8px] uppercase tracking-wider text-white/60"><T k="ai.3b-sms-sequence">{"3b. Alert & Sequence"}</T></span>
-        </div>
-      </div>
-
-      {/* Terminal logs display */}
-      <div className="bg-black/60 border border-white/10 rounded-xl p-4 h-24 flex flex-col justify-end text-left relative z-10">
-        <div className="overflow-y-auto space-y-1 scrollbar-none text-[9px] leading-relaxed font-mono">
-          {logs.slice(-3).map((log, idx) => (
-            <div key={idx} className={idx === logs.slice(-3).length - 1 ? 'text-[#cd7f32]' : 'text-white/40'}>
-              {log}
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-};
 
 const AIWorkflows = () => {
   useEffect(() => {
@@ -228,7 +49,7 @@ const AIWorkflows = () => {
                 <div className="w-12 h-[1px] bg-burnt-orange" />
                 <span className="text-burnt-orange font-mono text-xs uppercase tracking-[0.4em]"><T k="ai.automation-02">{"Automation / 02"}</T></span>
               </div>
-              <h1 className="text-6xl md:text-8xl lg:text-[7rem] font-display text-tan uppercase leading-none mb-8 tracking-tighter opacity-85"><T k="ai.scale-without-friction" em="text-burnt-orange italic" label="Heading">{"Scale\nWithout\n*Friction.*"}</T></h1>
+              <h1 className="text-6xl md:text-8xl lg:text-[7rem] font-display text-tan uppercase leading-none mb-8 tracking-tighter opacity-85"><T k="ai.hire-the-team" em="text-burnt-orange italic" label="Heading">{"Hire The Team\nThat Never\n*Clocks Out.*"}</T></h1>
               <p className="max-w-xl text-paper text-xl leading-relaxed mb-8"><T k="ai.stop-drowning-in-manual">{"Stop drowning in manual tasks. As a premier ai automation agency, we build autonomous agents and intelligent workflows that handle lead qualification, booking, and CRM updates in real time. We bridge the gap between static operations and intelligent systems, allowing your experts to focus on visionary work. We're taking founding clients now; texting switches on as the carriers approve each business's number."}</T></p>
               <div className="flex flex-col sm:flex-row gap-6">
                 <button className="bg-burnt-orange text-white px-12 py-6 rounded-full font-display text-lg tracking-[0.2em] font-bold hover:scale-105 transition-all duration-500 uppercase shadow-[0_20px_50px_rgba(234,88,12,0.3)]"><T k="ai.automate-your-success" label="Button">{"Automate Your Success"}</T></button>
@@ -303,7 +124,14 @@ const AIWorkflows = () => {
               </div>
 
               <div className="lg:w-1/2 relative group w-full max-w-[500px] lg:max-w-none mx-auto">
-                <AnimatedWorkflowDiagram />
+                <Img k="ai.fuzzies-working.image" label="Picture"
+                  src={fuzzyDeskImage}
+                  alt="An orange Fuzzy at a desk pointing at the automations running in Remedy"
+                  width={1408}
+                  height={1760}
+                  loading="lazy"
+                  className="w-full h-auto rounded-3xl shadow-2xl"
+                />
               </div>
             </div>
           </div>
@@ -315,7 +143,7 @@ const AIWorkflows = () => {
             <div className="flex flex-col lg:flex-row justify-between items-end gap-12 mb-32">
               <div className="max-w-3xl">
                 <span className="font-mono text-xs uppercase tracking-[0.4em] text-burnt-orange block mb-8"><T k="ai.automation-ecosystem">{"How It Connects"}</T></span>
-                <h2 className="text-6xl md:text-8xl font-display uppercase tracking-tighter leading-[0.9]"><T k="ai.orchestrate-your-future" em="text-burnt-orange italic" label="Heading">{"Orchestrate\nYour *Future.*"}</T></h2>
+                <h2 className="text-6xl md:text-8xl font-display uppercase tracking-tighter leading-[0.9]"><T k="ai.one-lead-in" em="text-burnt-orange italic" label="Heading">{"One Lead In.\n*Everything Else Runs.*"}</T></h2>
               </div>
               <p className="max-w-sm text-paper font-mono text-[10px] uppercase tracking-widest leading-loose text-right hidden lg:block"><T k="ai.beyond-traditional-scripts-we">{"Beyond traditional scripts. We build self-correcting, context-aware systems that evolve with your business complexity."}</T></p>
             </div>

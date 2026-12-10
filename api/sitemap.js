@@ -13,6 +13,7 @@ const PAGES = [
   { url: '/services/web-design', priority: '0.9', changefreq: 'monthly' },
   { url: '/services/ai-automation', priority: '0.9', changefreq: 'monthly' },
   { url: '/services/maintenance', priority: '0.8', changefreq: 'monthly' },
+  { url: '/remedy', priority: '0.8', changefreq: 'monthly' },
   { url: '/portfolio', priority: '0.8', changefreq: 'monthly' },
   { url: '/blog', priority: '0.8', changefreq: 'weekly' },
   { url: '/about', priority: '0.7', changefreq: 'monthly' },

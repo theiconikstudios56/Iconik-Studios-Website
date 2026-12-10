@@ -21,6 +21,7 @@ const MENU_ITEMS = [
       { name: 'Web Design', path: '/services/web-design' },
       { name: 'AI Workflows', path: '/services/ai-automation' },
       { name: 'Maintenance', path: '/services/maintenance' },
+      { name: 'Remedy CRM', path: '/remedy' },
     ]
   },
   { name: 'Portfolio', path: '/portfolio' },

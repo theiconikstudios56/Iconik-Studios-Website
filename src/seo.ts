@@ -37,6 +37,12 @@ export const PAGE_SEO = {
     description: 'Monthly website care from $69: hosting, monitoring, daily backups and edits made for you, plus reports and Google Business Profile upkeep. Month to month.',
     picture: 'fuzzy-maintenance',
   },
+  remedy: {
+    path: '/remedy',
+    title: 'Remedy CRM: Leads, Pipeline & Automations in One Place | Iconik Studios',
+    description: 'Remedy is the CRM built by Iconik Studios: contacts, pipeline, booking, one inbox, invoices, reviews and the automations that follow up for you.',
+    picture: 'remedy-dashboard',
+  },
   portfolio: {
     path: '/portfolio',
     title: 'Our Work | Case Studies & Portfolio | Iconik Studios',

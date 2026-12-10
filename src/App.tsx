@@ -34,6 +34,7 @@ const AboutPage = lazy(() => import('./pages/AboutPage'));
 const WebDesign = lazy(() => import('./pages/WebDesign'));
 const AIWorkflows = lazy(() => import('./pages/AIWorkflows'));
 const Maintenance = lazy(() => import('./pages/Maintenance'));
+const RemedyPage = lazy(() => import('./pages/RemedyPage'));
 const PortfolioPage = lazy(() => import('./pages/PortfolioPage'));
 const BlogPage = lazy(() => import('./pages/BlogPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
@@ -208,6 +209,7 @@ export function AppRoutes() {
         <Route path="/services/web-design" element={<WebDesign />} />
         <Route path="/services/ai-automation" element={<AIWorkflows />} />
         <Route path="/services/maintenance" element={<Maintenance />} />
+        <Route path="/remedy" element={<RemedyPage />} />
         <Route path="/portfolio" element={<PortfolioPage />} />
         <Route path="/templates" element={<TemplatesPage />} />
         <Route path="/templates/:slug" element={<TemplatePage />} />
