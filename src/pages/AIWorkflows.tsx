@@ -145,7 +145,7 @@ const AIWorkflows = () => {
                 <span className="font-mono text-xs uppercase tracking-[0.4em] text-burnt-orange block mb-8"><T k="ai.automation-ecosystem">{"How It Connects"}</T></span>
                 <h2 className="text-6xl md:text-8xl font-display uppercase tracking-tighter leading-[0.9]"><T k="ai.one-lead-in" em="text-burnt-orange italic" label="Heading">{"One Lead In.\n*Everything Else Runs.*"}</T></h2>
               </div>
-              <p className="max-w-sm text-paper font-mono text-[10px] uppercase tracking-widest leading-loose text-right hidden lg:block"><T k="ai.beyond-traditional-scripts-we">{"Beyond traditional scripts. We build self-correcting, context-aware systems that evolve with your business complexity."}</T></p>
+              <p className="max-w-sm text-paper font-mono text-[10px] uppercase tracking-widest leading-loose text-right hidden lg:block"><T k="ai.one-lead-in-text">{"A form, a call, a booking or a chat. Remedy saves it, replies in seconds, tells your team and keeps following up until they book."}</T></p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10 border border-white/10 overflow-hidden rounded-[20px]">

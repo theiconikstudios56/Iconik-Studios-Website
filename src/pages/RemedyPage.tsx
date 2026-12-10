@@ -179,8 +179,8 @@ const RemedyPage = () => {
                 label="Fuzzy picture"
                 src={fuzzyPhone}
                 alt="Fuzzy, the gold Iconik bear, holding up a phone with the Remedy app open"
-                width={940}
-                height={695}
+                width={1296}
+                height={1110}
                 loading="eager"
                 className="w-full h-auto rounded-3xl border border-white/10"
               />
