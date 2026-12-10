@@ -56,6 +56,20 @@ export const inDrop = (drop: number) => shop?.templates.filter((t) => t.drop ===
 export const dropNumber = (template: ShopTemplate) => String(inDrop(template.drop).findIndex((t) => t.key === template.key) + 1).padStart(2, '0');
 export const templateBySlug = (slug: string | undefined) => shop?.templates.find((t) => t.slug === slug);
 
+/** A one-use code from a Founding 5 link (…/templates/<slug>?code=F5-XXXX; Ricky, 2026-12-10), kept for the visit
+ *  so it survives moving between pages. Sites' shop-checkout checks it with Stripe; the page never shows a code box. */
+const SHOP_CODE_KEY = 'iconik-shop-code';
+const shopCode: string | undefined = (() => {
+  if (typeof window === 'undefined') return undefined;
+  try {
+    const fromLink = new URLSearchParams(window.location.search).get('code')?.trim();
+    if (fromLink && /^[A-Za-z0-9_-]{3,40}$/.test(fromLink)) sessionStorage.setItem(SHOP_CODE_KEY, fromLink);
+    return sessionStorage.getItem(SHOP_CODE_KEY) ?? undefined;
+  } catch {
+    return undefined;
+  }
+})();
+
 /** Opens Stripe Checkout for the template and plan, or throws with a message to show. */
 export async function buy(template: ShopTemplate, plan: ShopPlan): Promise<void> {
   if (!CHECKOUT) throw new Error('The shop opens soon. Please check back shortly.');
@@ -66,7 +80,7 @@ export async function buy(template: ShopTemplate, plan: ShopPlan): Promise<void>
     response = await fetch(CHECKOUT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ template_key: template.key, plan, attribution: arrival, meta: metaIds() }),
+      body: JSON.stringify({ template_key: template.key, plan, attribution: arrival, meta: metaIds(), ...(shopCode ? { code: shopCode } : {}) }),
     });
   } catch {
     trackShopStep('checkout-error');
