@@ -22,7 +22,7 @@ const Maintenance = () => {
     "@context": "https://schema.org",
     "@type": "Product",
     "name": "Iconik Studios Website Care Plans",
-    "description": "Monthly website care: hosting, monitoring, daily backups and content edits made by a person, with reports and Google Business Profile upkeep on the higher plans.",
+    "description": "Monthly website care: hosting, monitoring, daily backups, content edits made by a person and a monthly check-in, with a full report and Google Business Profile upkeep on the higher plans.",
     "offers": {
       "@type": "AggregateOffer",
       "offerCount": "3",
@@ -128,7 +128,8 @@ const Maintenance = () => {
                      "Security monitoring",
                      "Your forms and lead delivery checked every month",
                      "Your Fuzzy chatbot checked and tuned",
-                     "Up to 30 minutes of content edits a month (text, photos, hours, prices)",
+                     "Up to 3 edits a month (text, photos, hours, prices)",
+                     "A short monthly check-in email: uptime, backups, security and form checks",
                      "Replies within 2 business days"
                    ]
                  },
@@ -137,8 +138,8 @@ const Maintenance = () => {
                    price: "$189",
                    features: [
                      "Everything in Foundation",
-                     "Up to 1 hour of content edits a month",
-                     "A monthly report: visits, leads and your top pages",
+                     "Up to 6 edits a month",
+                     "The full monthly report: visits, leads, your top pages and where visitors came from, with ideas for next month",
                      "Google Business Profile kept up to date: hours, photos and 2 posts a month",
                      "Your review-request link set up and kept working",
                      "Replies by the next business day"
@@ -176,7 +177,7 @@ const Maintenance = () => {
                  </div>
                ))}
              </div>
-             <p className="max-w-3xl mx-auto text-center text-sm leading-relaxed mt-16"><T k="maintenance.plan-terms" label="Plan terms">{"Month to month, cancel with 30 days' notice. Unused time doesn't roll over. Work beyond your plan is $85 an hour, quoted before we start. Built on Iconik Sites? Your Sites plan is included."}</T></p>
+             <p className="max-w-3xl mx-auto text-center text-sm leading-relaxed mt-16"><T k="maintenance.plan-terms" label="Plan terms">{"One edit is one change, like new wording, a photo swap or new hours. Month to month, cancel with 30 days' notice. Unused edits and time don't roll over. Work beyond your plan is $85 an hour, quoted before we start. Built on Iconik Sites? Your Sites plan is included."}</T></p>
           </div>
         </section>
 

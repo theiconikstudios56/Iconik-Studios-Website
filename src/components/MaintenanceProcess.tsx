@@ -37,7 +37,7 @@ const pillars = [
     num: "06",
     label: "VISIBILITY",
     title: "Found On Google",
-    desc: "On Performance and Iconik, we keep your Google Business Profile current with hours, photos and fresh posts, keep your review link working, and send a plain monthly report on visits, leads and top pages."
+    desc: "On Performance and Iconik, we keep your Google Business Profile current with hours, photos and fresh posts, keep your review link working, and send a plain monthly report on visits, leads and top pages. Foundation gets a short monthly check-in on uptime, backups and checks."
   }
 ];
 
